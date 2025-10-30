@@ -15,6 +15,7 @@ def load_cards() -> list[Flashcard]:
         raw = json.loads(DATA_PATH.read_text(encoding="utf-8"))
         cards = [Flashcard(**item) for item in raw]
         return cards
+    print("No flashcards found. Make sure you have a flashcards.json file, or add some cards before you start.")
     return []
 
 def list_cards(cards: list[Flashcard]):
@@ -74,32 +75,45 @@ def main():
         print("2) Add card")
         print("3) Delete card")
         print("4) Quiz me")
-        print("5) Show stats")
-        print("6) Exit")
+        print("5) Quiz me by topic")
+        print("6) Show stats")
+        print("7) Exit")
 
         choice = input("Select an option: ")
         if choice == '1':
-            print("Listing cards...")
             list_cards(cards)
         elif choice == "2":
-            print("Adding a card...")
             question = input("Enter the question: ")
             answer = input("Enter the answer: ")
             tag = input("Enter a tag: ") or "general"
             new_card = Flashcard(question, answer, tag)
             add_card(new_card, cards)
         elif choice == "3":
-            print("Deleting a card...")
             list_cards(cards)
             index = int(input("Enter the card number to delete: "))
             delete_card(index, cards)
         elif choice == "4":
-            print("Starting quiz...")
-            quiz_user(cards, stats)
+            while True:
+                quiz_user(cards, stats)
+                cont = input("Continue? (y/n): ")
+                if cont.lower().startswith('y') is False:
+                    break
         elif choice == "5":
-            print("Showing stats...")
-            show_stats(stats)
+            tags = set(card.tag for card in cards)
+            print("Available topics:", ", ".join(tags))
+            topic = input("Enter a topic to quiz on: ")
+            topic_cards = [card for card in cards if card.tag.strip().lower() == topic.strip().lower()]
+            if not topic_cards:
+                print(f"No cards found for topic '{topic}'.")
+            else:
+                while True:
+                    quiz_user(topic_cards, stats)
+                    cont = input("Continue? (y/n): ")
+                    if cont.lower().startswith('y') is False:
+                        break
         elif choice == "6":
+            show_stats(stats)
+        elif choice == "7":
             print("Goodbye!")
             break
         else:

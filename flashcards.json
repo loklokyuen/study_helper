@@ -95,7 +95,7 @@
 		"tag": "Indexing"
 	},
 	{
-		"question": "Given a = [10,20,30,40,50], what is a[1:4]?",
+		"question": "Given a = [10, 20, 30, 40, 50], what is a[1:4]?",
 		"answer": "[20, 30, 40]",
 		"tag": "Indexing"
 	},
