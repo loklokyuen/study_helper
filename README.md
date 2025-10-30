@@ -24,8 +24,16 @@ Make sure a file named **flashcards.json** exists in the same folder.
 Example content:
 ```json
 [
-  { "question": "What is the output of 3 * 'ab'?", "answer": "ababab", "tag": "strings" },
-  { "question": "Name four core Python collection types", "answer": "list, tuple, dict, set", "tag": "collections" }
+	{
+		"question": "What is the result of 7 // 3?",
+		"answer": "2",
+		"tag": "Arithmetic operations"
+	},
+	{
+		"question": "What does dict.get('x', 0) return if 'x' is not a key?",
+		"answer": "0",
+		"tag": "Methods on Collections"
+	}
 ]
 ```
 
