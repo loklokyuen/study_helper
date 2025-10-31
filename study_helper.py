@@ -5,10 +5,12 @@ import random
 DATA_PATH = Path("flashcards.json")
 
 class Flashcard:
-    def __init__(self, question: str, answer: str, tag: str = "general"):
+    def __init__(self, question: str, answer: str, tag: str = "general", type: str = "text", options: list[str] | None  = None):
         self.question = question
         self.answer = answer
         self.tag = tag
+        self.type = type
+        self.options = options or []
 
 def load_cards() -> list[Flashcard]:
     if DATA_PATH.exists():
@@ -50,13 +52,30 @@ def quiz_user(cards: list[Flashcard], stats: dict):
         return
     card = random.choice(cards)
     print(f"Question: {card.question}")
-    answer = input("Your answer: ")
-    if answer.strip().lower() == card.answer.strip().lower():
-        print("Correct!")
-        stats["answers_correct"] += 1
-    else:
-        print(f"Wrong! The correct answer is: {card.answer}")
-    stats["answers_total"] += 1
+    if card.type == "text":
+        answer = input("Your answer: ")
+        if answer.strip().lower() == card.answer.strip().lower():
+            print("Correct!")
+            stats["answers_correct"] += 1
+        else:
+            print(f"Wrong! The correct answer is: {card.answer}")
+        stats["answers_total"] += 1
+    elif card.type == "mc":
+        correct_answer = -1
+        for i, option in enumerate(card.options, start=1):
+            print(f"{i}. {option}")
+            if card.answer == option:
+                correct_answer = i
+        if correct_answer < 0:
+            print("Error in the flashcard answer.")
+            return
+        answer = input("Select the correct option number: ")
+        if int(answer) == correct_answer:
+            print("Correct!")
+            stats["answers_correct"] += 1
+        else:
+            print(f"Wrong! The correct answer is: {card.answer}")
+        stats["answers_total"] += 1
 
 def show_stats(stats: dict):
     total = stats.get("answers_total", 0)
@@ -83,10 +102,30 @@ def main():
         if choice == '1':
             list_cards(cards)
         elif choice == "2":
+            while True:
+                type = input("Enter the type of the question (text/mc): ")
+                if type != "text" and type != "mc":
+                    print("Please enter 'text' or 'mc'.")
+                else:
+                    break
             question = input("Enter the question: ")
             answer = input("Enter the answer: ")
-            tag = input("Enter a tag: ") or "general"
-            new_card = Flashcard(question, answer, tag)
+            options = []
+            if type == "mc":
+                while True:
+                    option = input("Enter the option (if you've entered all the options, enter 'done!'): ")
+                    if option == "done!":
+                        if len(option) < 2:
+                            print("Please enter at least 2 options.")
+                        else:
+                            if answer not in options:
+                                print("The answer must be one of the options!")
+                            else:
+                                break
+                    else:
+                        options.append(option)
+            tag = input("Enter a tag (default: general): ") or "general"
+            new_card = Flashcard(question, answer, tag, type, options)
             add_card(new_card, cards)
         elif choice == "3":
             list_cards(cards)
