@@ -2,193 +2,253 @@
 	{
 		"question": "What is the result of 7 // 3?",
 		"answer": "2",
-		"tag": "Arithmetic operations"
+		"tag": "Arithmetic operations",
+		"type": "text",
+		"options": []
 	},
 	{
 		"question": "What is the result of 7 % 3?",
 		"answer": "1",
-		"tag": "Arithmetic operations"
+		"tag": "Arithmetic operations",
+		"type": "text",
+		"options": []
 	},
 	{
 		"question": "What is the result of 2 ** 3?",
 		"answer": "8",
-		"tag": "Arithmetic operations"
+		"tag": "Arithmetic operations",
+		"type": "text",
+		"options": []
 	},
-
 	{
 		"question": "What does len({'a':1,'b':2}) return?",
 		"answer": "2",
-		"tag": "Built-in Functions"
+		"tag": "Built-in Functions",
+		"type": "text",
+		"options": []
 	},
 	{
 		"question": "What is the output of sum([1, 2, 3])?",
 		"answer": "6",
-		"tag": "Built-in Functions"
+		"tag": "Built-in Functions",
+		"type": "text",
+		"options": []
 	},
 	{
 		"question": "Which built-in converts a string to an integer?",
 		"answer": "int",
-		"tag": "Built-in Functions"
+		"tag": "Built-in Functions",
+		"type": "mc",
+		"options": ["int", "str", "float", "bool"]
 	},
-
 	{
 		"question": "What keyword is used for the else-if branch in Python?",
 		"answer": "elif",
-		"tag": "Conditional Statements"
+		"tag": "Conditional Statements",
+		"type": "mc",
+		"options": ["elif", "elseif", "else if", "switch"]
 	},
 	{
 		"question": "What is the truthiness of an empty list []?",
 		"answer": "False",
-		"tag": "Conditional Statements"
+		"tag": "Conditional Statements",
+		"type": "text",
+		"options": []
 	},
 	{
 		"question": "What built-in type is used to store key-value pairs?",
 		"answer": "dict",
-		"tag": "Data Types"
+		"tag": "Data Types",
+		"type": "mc",
+		"options": ["dict", "list", "tuple", "set"]
 	},
 	{
-		"question": "What built-in type is used to store an ordered collection of items?",
+		"question": "Which built-in type is a mutable ordered collection of items?",
 		"answer": "list",
-		"tag": "Data Types"
+		"tag": "Data Types",
+		"type": "mc",
+		"options": ["list", "tuple", "set", "dict"]
 	},
 	{
 		"question": "What is the type of None in Python?",
 		"answer": "NoneType",
-		"tag": "Data Types"
+		"tag": "Data Types",
+		"type": "text",
+		"options": []
 	},
-
 	{
 		"question": "What is the difference between == and is in Python (short answer)?",
 		"answer": "== checks value equality; is checks object identity",
-		"tag": "Equality operators"
+		"tag": "Equality operators",
+		"type": "text",
+		"options": []
 	},
 	{
 		"question": "What is the result of 5 == '5'?",
 		"answer": "False",
-		"tag": "Equality operators"
+		"tag": "Equality operators",
+		"type": "text",
+		"options": []
 	},
 	{
 		"question": "What is the result of [] is []?",
 		"answer": "False",
-		"tag": "Equality operators"
+		"tag": "Equality operators",
+		"type": "text",
+		"options": []
 	},
-
 	{
 		"question": "Which keyword defines a function in Python?",
 		"answer": "def",
-		"tag": "Functions"
+		"tag": "Functions",
+		"type": "mc",
+		"options": ["def", "func", "function", "lambda"]
 	},
 	{
 		"question": "What is returned when a function reaches the end without a return statement?",
 		"answer": "None",
-		"tag": "Functions"
+		"tag": "Functions",
+		"type": "mc",
+		"options": ["None", "0", "False", "''"]
 	},
-
 	{
 		"question": "Given s = 'python', what is s[0]?",
 		"answer": "p",
-		"tag": "Indexing"
+		"tag": "Indexing",
+		"type": "text",
+		"options": []
 	},
 	{
 		"question": "Given s = 'python', what is s[-1]?",
 		"answer": "n",
-		"tag": "Indexing"
+		"tag": "Indexing",
+		"type": "text",
+		"options": []
 	},
 	{
 		"question": "Given a = [10, 20, 30, 40, 50], what is a[1:4]?",
 		"answer": "[20, 30, 40]",
-		"tag": "Indexing"
+		"tag": "Indexing",
+		"type": "text",
+		"options": []
 	},
-
 	{
 		"question": "What does range(3) produce when iterated?",
 		"answer": "0, 1, 2",
-		"tag": "Loops"
+		"tag": "Loops",
+		"type": "text",
+		"options": []
 	},
 	{
-		"question": "Which loop is best for iterating a known-length sequence, for or while?",
+		"question": "Which loop is best for iterating a known-length sequence?",
 		"answer": "for",
-		"tag": "Loops"
+		"tag": "Loops",
+		"type": "mc",
+		"options": ["for", "while", "do-while", "foreach"]
 	},
 	{
 		"question": "Which list method adds one item to the end of a list?",
 		"answer": "append",
-		"tag": "Methods on Collections"
+		"tag": "Methods on Collections",
+		"type": "mc",
+		"options": ["append", "extend", "insert", "pop"]
 	},
 	{
 		"question": "Which list method adds each element from another iterable to the list?",
 		"answer": "extend",
-		"tag": "Methods on Collections"
+		"tag": "Methods on Collections",
+		"type": "mc",
+		"options": ["extend", "append", "insert", "remove"]
 	},
 	{
 		"question": "Which list method removes and returns the last element by default?",
 		"answer": "pop",
-		"tag": "Methods on Collections"
+		"tag": "Methods on Collections",
+		"type": "mc",
+		"options": ["pop", "remove", "del", "discard"]
 	},
 	{
 		"question": "Which list method removes the first matching element by value?",
 		"answer": "remove",
-		"tag": "Methods on Collections"
+		"tag": "Methods on Collections",
+		"type": "mc",
+		"options": ["remove", "pop", "discard", "clear"]
 	},
 	{
 		"question": "Which list method inserts an item at a given index?",
 		"answer": "insert",
-		"tag": "Methods on Collections"
+		"tag": "Methods on Collections",
+		"type": "mc",
+		"options": ["insert", "append", "extend", "replace"]
 	},
 	{
-		"question": "Which method returns the number of items in a list?",
+		"question": "Which function returns the number of items in a list?",
 		"answer": "len",
-		"tag": "Methods on Collections"
+		"tag": "Methods on Collections",
+		"type": "mc",
+		"options": ["len", "count", "size", "length"]
 	},
 	{
 		"question": "Which method sorts a list in place?",
 		"answer": "sort",
-		"tag": "Methods on Collections"
+		"tag": "Methods on Collections",
+		"type": "mc",
+		"options": ["sort", "sorted", "order", "arrange"]
 	},
 	{
-		"question": "Which method returns a new sorted list without changing the original?",
+		"question": "Which function returns a new sorted list without changing the original?",
 		"answer": "sorted",
-		"tag": "Methods on Collections"
+		"tag": "Methods on Collections",
+		"type": "mc",
+		"options": ["sorted", "sort", "order", "arrange"]
 	},
 	{
 		"question": "Which dictionary method returns all keys?",
 		"answer": "keys",
-		"tag": "Methods on Collections"
+		"tag": "Methods on Collections",
+		"type": "mc",
+		"options": ["keys", "values", "items", "get"]
 	},
 	{
 		"question": "Which dictionary method returns all values?",
 		"answer": "values",
-		"tag": "Methods on Collections"
+		"tag": "Methods on Collections",
+		"type": "mc",
+		"options": ["values", "keys", "items", "get"]
 	},
 	{
 		"question": "Which dictionary method returns key-value pairs as tuples?",
 		"answer": "items",
-		"tag": "Methods on Collections"
+		"tag": "Methods on Collections",
+		"type": "mc",
+		"options": ["items", "pairs", "tuples", "entries"]
 	},
 	{
 		"question": "What does dict.get('x', 0) return if key 'x' is missing?",
 		"answer": "0",
-		"tag": "Methods on Collections"
+		"tag": "Methods on Collections",
+		"type": "text",
+		"options": []
 	},
-	{
-		"question": "What does dict.get('x', 0) return if 'x' is not a key?",
-		"answer": "0",
-		"tag": "Methods on Collections"
-	},
-
 	{
 		"question": "What is the result of 'a,b,c'.split(',')?",
 		"answer": "['a', 'b', 'c']",
-		"tag": "String Operation"
+		"tag": "String Operation",
+		"type": "text",
+		"options": []
 	},
 	{
 		"question": "What is the result of '-'.join(['a','b'])?",
 		"answer": "a-b",
-		"tag": "String Operation"
+		"tag": "String Operation",
+		"type": "text",
+		"options": []
 	},
 	{
 		"question": "What is the result of '  Hello  '.strip()?",
 		"answer": "Hello",
-		"tag": "String Operation"
+		"tag": "String Operation",
+		"type": "text",
+		"options": []
 	}
 ]
